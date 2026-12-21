@@ -1,0 +1,87 @@
+# Acomodando Cartón
+
+Acomodando Cartón reúne herramientas para jugar Commander en *Magic: The Gathering* y el contenido de la comunidad de Posty y Haware. El sitio ayuda a descubrir comandantes, organizar ideas para nuevos mazos y encontrar partidas, desafíos y creaciones del canal.
+
+**Versión 10.0.0** · [Registro de cambios](CHANGELOG.md)
+
+## Qué puedes hacer
+
+| Sección | Funcionalidades |
+| --- | --- |
+| **Generador de comandantes** | Genera un comandante individual o una pareja compatible. Filtra por identidad de color, rareza, precio, valor de maná, popularidad y estrategia. Consulta las caras de la carta, sus habilidades, los símbolos de maná y los enlaces de referencia. Las recomendaciones por bracket orientan la construcción del mazo completo. |
+| **Historial y enlaces compartidos** | Recupera las últimas diez tiradas y comparte un resultado mediante un enlace. |
+| **Mi Grimorio** | Guarda comandantes y parejas, añade notas y exporta o importa favoritos en formato JSON. Los datos se guardan en el navegador. |
+| **El destino del gremio** | Genera retos, acepta un desafío semanal y registra el progreso localmente. |
+| **Contenido audiovisual** | Explora episodios, Shorts y series oficiales de YouTube, junto con el catálogo por categorías. |
+| **Comunidad** | Conoce a Posty y Haware, lee la historia del canal y encuentra los enlaces para participar. El comandante de la semana y las listas de mazos dependen de la configuración editorial. |
+| **La Forja del Cartón** | Reproduce el anuncio bajo demanda, explora la galería y prepara una solicitud de cotización. Puedes abrir un borrador en tu aplicación de correo o copiar la solicitud. Los nombres pueden autocompletarse desde el generador y el Grimorio. |
+
+### Datos y almacenamiento
+
+El generador consulta [Scryfall](https://scryfall.com/docs/api) para obtener el catálogo, las imágenes y los símbolos. Las vistas en español priorizan una impresión oficial cuando está disponible. En navegadores compatibles puede ofrecerse una traducción automática identificada como tal. El texto Oracle original sigue disponible.
+
+Los filtros, favoritos, historial, desafíos y preferencias se conservan en el navegador. La cotización se prepara localmente y el envío se confirma en la aplicación de correo. Las funciones principales se pueden usar sin cuenta.
+
+## Tecnologías y arquitectura
+
+React 19 y JavaScript con módulos ES, Vite 6 para la compilación, Framer Motion para animaciones, Lucide para iconos y CSS para estilos. Las pruebas se ejecutan con el runner integrado de Node.js.
+
+| Ruta | Responsabilidad |
+| --- | --- |
+| [`src/`](src/) | Portada, navegación, herramientas, integración con Scryfall, persistencia local y configuración editorial. |
+| [`public/`](public/) | Imágenes, video, subtítulos y configuración de archivos estáticos para Pages. |
+| [`functions/api/videos.js`](functions/api/videos.js) | Función opcional de Cloudflare Pages para consultar YouTube Data API y servir el catálogo con caché. |
+| [`test/`](test/) y `src/*.test.mjs` | Pruebas de dominio, persistencia e integraciones. |
+| [`docs/`](docs/) | Manuales técnico y de usuario. |
+
+## Instalación y ejecución local
+
+Usa **Node.js 22.x** y npm. Desde la raíz del proyecto, instala las versiones registradas en el archivo de bloqueo e inicia Vite.
+
+```sh
+npm ci
+npm run dev
+```
+
+Abre la dirección local que indique Vite. Para probar y revisar la compilación de producción, ejecuta estos comandos.
+
+```sh
+npm test
+npm run build
+npm run preview
+```
+
+Vite genera `dist/`. La vista previa local sirve los archivos compilados y el sitio utiliza el catálogo audiovisual editorial cuando la función de Pages no está disponible.
+
+## Despliegue en Cloudflare Pages
+
+Una vez autorizado el despliegue, conecta el repositorio de GitHub correspondiente a Pages y configura la rama de producción elegida por el equipo. Usa los siguientes valores. [Configuración oficial de compilación](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Entorno y versión de Node.js](https://developers.cloudflare.com/pages/configuration/build-image/)
+
+| Parámetro | Valor |
+| --- | --- |
+| Directorio raíz | Raíz del repositorio |
+| Entorno de compilación | Node.js 22.x |
+| Comando de compilación | `npm run build` |
+| Directorio de salida | `dist` |
+| Límite de recursos de Pages | 25 MiB por archivo |
+
+- Define `SITE_URL` cuando el dominio definitivo esté confirmado. Debe ser el origen HTTPS, sin una subruta. La compilación lo utiliza para la URL canónica, el sitemap y los metadatos absolutos de la tarjeta social.
+- Configura `YOUTUBE_API_KEY` como secreto de servidor únicamente si se habilita la consulta dinámica a YouTube. Los valores opcionales `YOUTUBE_CHANNEL_ID` y `YOUTUBE_EPISODES_PLAYLIST_ID` permiten ajustar el catálogo. Con el catálogo editorial se puede operar sin clave. [Secretos de Pages Functions](https://developers.cloudflare.com/pages/functions/bindings/#secrets)
+- Comprueba en una vista previa autorizada los encabezados, la caché, las rutas y `/api/videos`. La CSP está configurada en modo de observación. El límite de tamaño se aplica a cada archivo publicado. [Encabezados de Pages](https://developers.cloudflare.com/pages/configuration/headers/) · [Límites de Pages](https://developers.cloudflare.com/pages/platform/limits/#file-size)
+
+## Manuales
+
+- [Manual de usuario de Acomodando Cartón V10](docs/Manual_usuario_Acomodando_Carton_V10.docx)
+- [Manual técnico de Acomodando Cartón V10](docs/Manual_tecnico_Acomodando_Carton_V10.docx)
+
+## Atribuciones y preparación del lanzamiento
+
+Acomodando Cartón es un proyecto independiente de aficionados. Los datos y las imágenes de cartas del generador proceden de Scryfall. Las tipografías Anton, Barlow y Chakra Petch incluyen sus [licencias SIL Open Font License](public/font-licenses.txt). La ilustración del santuario está acreditada a Posty y consta como aprobada en la [configuración del sitio](src/site-content.mjs).
+
+Antes de publicar, verifica los derechos de uso de las cartas y marcas que aparecen en la galería, así como el arte y audio de terceros del anuncio. Confirma también el registro de autorización de los demás recursos gráficos donde corresponda. La postura de Wizards sobre cartas de prueba personales y no comerciales no acredita por sí sola el uso promocional de reproducciones. [Política de contenido de fans](https://company.wizards.com/en/legal/fancontentpolicy) · [Postura de Wizards sobre cartas de prueba](https://magic.wizards.com/es/news/announcements/proxies-policy-and-communication-2016-01-14)
+
+Si se activa la integración dinámica con YouTube, revisa la atribución y la política de privacidad aplicables. [Políticas de YouTube Data API](https://developers.google.com/youtube/terms/developer-policies)
+
+## Canales oficiales
+
+[YouTube](https://www.youtube.com/@AcomodandoCarton) · [Instagram](https://www.instagram.com/acomodando_karton/) · [TikTok](https://www.tiktok.com/@acomodando.carton) · [hawareandthelr30@gmail.com](mailto:hawareandthelr30@gmail.com)

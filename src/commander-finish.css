@@ -1,0 +1,56 @@
+/* V6.5 — estados semánticos, enlaces e historial. */
+.skip-content {
+  position: fixed;
+  z-index: 30;
+  inset: 8px auto auto 8px;
+  padding: 11px 15px;
+  background: var(--gold2);
+  color: var(--bg);
+  transform: translateY(calc(-100% - 12px));
+}
+.skip-content:focus { transform: none; }
+
+.result-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 7px 0 4px; }
+.result-badge { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 4px 8px; border: 1px solid; font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+.result-badge svg { flex: none; }
+.legality-badge { color: #cde6b8; background: #6579532e; border-color: #8da98674; }
+.bracket-badge-text { color: #efd49c; background: #b8955c25; border-color: #bd9c6870; }
+.pair-legality dd { color: #cde6b8; }
+.pair-bracket dd { color: #efd49c; }
+.generator-section .bracket-recommendation .recommendation-label {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 3px 8px;
+  background: #a086b228;
+  border: 1px solid #b79dca69;
+  color: #ead8f3;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.deck-resources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border: 1px solid var(--guild-edge);
+  color: #eddbbe;
+  font-size: 14px;
+}
+.deck-resources .text-link { min-height: 44px; margin: 0; font-size: 14px; }
+.card-glossary { margin-top: 9px; border-top: 1px solid var(--guild-edge); }
+.card-glossary summary { cursor: pointer; min-height: 44px; padding-block: 10px; color: var(--guild-gold); font-size: 14px; }
+.card-glossary summary svg { margin-inline-end: 4px; vertical-align: -2px; }
+.card-glossary dl { display: grid; gap: 6px; margin: 0; }
+.card-glossary dl > div { padding: 7px 9px; border: 1px solid var(--guild-edge); background: #191421; }
+.card-glossary dt { color: #f0d8aa; font-weight: 700; font-size: 14px; }
+.card-glossary dt span,.card-glossary dd small { color: #cfc0ce; font-weight: 400; font-size: 13px; }
+.card-glossary dd { margin: 3px 0 0; color: #eee4eb; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.card-glossary .text-link { min-height: 44px; margin: 0; font-size: 14px; }
+.roll-feedback:empty { margin: 0; }
+.roll-feedback p { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; padding: 6px 9px; border: 1px solid #9bab7e75; background: #748d4a29; color: #e2edce; font-size: 14px; }
+.roll-feedback svg { flex: none; }
+.roll-copy-field { display: grid; gap: 5px; color: #eddbbe; font-size: 14px; margin-bottom: 7px; }
+.roll-copy-field input { min-width: 0; width: 100%; min-height: 44px; background: #181320; border: 1px solid var(--line); padding: 7px; color: #f1e5df; font: inherit; }
+.history-warning { margin-top: 7px; color: #ffc5b8; font-size: 14px; }

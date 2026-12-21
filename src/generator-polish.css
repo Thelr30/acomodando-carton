@@ -1,0 +1,333 @@
+/* V6.3 — Acabado visual del generador. */
+.generator-section {
+  --guild-gold: #e6c585;
+  --guild-edge: #b892574a;
+  --guild-edge-strong: #d7ad73ad;
+  --guild-surface: #ffffff06;
+  --guild-panel: #100d18ad;
+  --guild-purple: #6d53774a;
+  --choice-duration: 190ms;
+  --choice-ease: cubic-bezier(.2,.75,.3,1);
+  --choice-lift: -2px;
+  --choice-press: 1px;
+  --mana-start: 210 172 114;
+  --mana-end: 153 123 191;
+  width: min(1520px, 94%);
+}
+.generator-section .configuration-options { gap: 15px 20px; }
+.generator-section .control-label { color: #f0dbb6; }
+.generator-section .generator-panel {
+  border-color: var(--guild-edge);
+  background: linear-gradient(145deg,#211927 0%,#1b1620 52%,#251c2c 100%);
+}
+.generator-section .generator-controls { border-color: var(--guild-edge); }
+.generator-section .generator-panel .result-area {
+  background: radial-gradient(ellipse at 52% 32%,#57426c38,transparent 66%);
+}
+.generator-section .configuration-actions { gap: 8px; }
+.generator-section .configuration-actions .roll-button {
+  background: linear-gradient(125deg,#edd7a6 0%,#d7b778 48%,#bd965c 100%);
+}
+.generator-section .configuration-actions .button,
+.generator-section .result-actions .button,
+.generator-section .result-actions .icon-button,
+.generator-section .reset-filters,
+.generator-section .face-switch .button {
+  transition: transform var(--choice-duration) var(--choice-ease),
+    background-color var(--choice-duration) var(--choice-ease),
+    border-color var(--choice-duration) var(--choice-ease),
+    box-shadow var(--choice-duration) var(--choice-ease);
+}
+.generator-section .configuration-actions .button:disabled,
+.generator-section .result-actions .button:disabled,
+.generator-section .reset-filters:disabled { opacity: .66; cursor: wait; }
+.generator-section .configuration-actions .button:disabled:hover,
+.generator-section .result-actions .button:disabled:hover { transform: none; }
+
+.generator-section .guild-choice,
+.generator-section .segment-label {
+  position: relative;
+  isolation: isolate;
+  color: #f2e9dd;
+  border: 1px solid var(--guild-edge);
+  background: linear-gradient(145deg,var(--guild-surface),#ffffff02);
+  transition: transform var(--choice-duration) var(--choice-ease),
+    border-color var(--choice-duration) var(--choice-ease),
+    box-shadow var(--choice-duration) var(--choice-ease),
+    color var(--choice-duration) var(--choice-ease);
+}
+.generator-section .guild-choice::before,
+.generator-section .segment-label::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(140deg,#ddaf7033,#69507824 75%);
+  transition: opacity var(--choice-duration) var(--choice-ease);
+}
+.generator-section .guild-choice[aria-pressed="true"],
+.generator-section .segment-option input:checked + .segment-label {
+  color: #ffe7b9;
+  border-color: var(--guild-edge-strong);
+  box-shadow: inset 0 0 0 1px #e6bb7524, 0 0 15px #e0aa5616;
+}
+.generator-section .guild-choice[aria-pressed="true"]::before,
+.generator-section .segment-option input:checked + .segment-label::before { opacity: 1; }
+.generator-section .guild-choice:disabled { cursor: default; opacity: .57; }
+.generator-section .guild-choice:not(:disabled):active,
+.generator-section .configuration-actions .button:not(:disabled):active,
+.generator-section .result-actions button:not(:disabled):active,
+.generator-section .segment-option:active .segment-label { transform: translateY(var(--choice-press)); }
+.generator-section .guild-choice:focus-visible,
+.generator-section .segment-option input:focus-visible + .segment-label { outline: 2px solid var(--guild-gold); outline-offset: 2px; }
+
+.generator-section .bracket-options { gap: 8px; margin: 7px 0 12px; }
+.generator-section .bracket-option {
+  grid-template-columns: 31px minmax(0,1fr);
+  column-gap: 8px;
+  min-height: 66px;
+  padding: 7px 9px;
+  text-align: left;
+  border-radius: 5px;
+}
+.bracket-badge {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 44px;
+  color: var(--guild-gold);
+  border-inline-end: 1px solid var(--guild-edge);
+  padding-inline-end: 6px;
+}
+.generator-section .bracket-badge .bracket-number { grid-row: auto; font-size: 12px; line-height: 1; }
+.bracket-copy { display: grid; align-content: center; gap: 2px; min-width: 0; }
+.generator-section .bracket-copy small { color: #d1c4cb; margin: 0; }
+.bracket-selection {
+  position: absolute;
+  inset: 5px 5px auto auto;
+  color: var(--guild-gold);
+  opacity: 0;
+  transition: opacity var(--choice-duration) var(--choice-ease);
+}
+.bracket-option[aria-pressed="true"] .bracket-selection { opacity: 1; }
+.bracket-option .bracket-copy b { padding-inline-end: 9px; }
+
+.generator-section .segmented-control {
+  display: block;
+  min-inline-size: 0;
+  margin: 7px 0;
+  padding: 0;
+  border: 0;
+}
+.generator-section .segmented-control legend { padding: 0; margin-bottom: 5px; }
+.segment-options {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--guild-edge);
+  border-radius: 5px;
+  background: var(--guild-panel);
+}
+.modality-select .segment-options { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.generator-section .segmented-control .segment-option {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding: 0;
+  min-height: 44px;
+  align-items: stretch;
+  margin: 0;
+  cursor: pointer;
+}
+.segment-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.segment-label {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 5px;
+  border-color: transparent;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.26;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.segmented-control:disabled .segment-option { cursor: default; }
+
+.generator-section .color-select { gap: 8px; align-items: stretch; }
+.generator-section .mana-choice-card {
+  min-height: 48px;
+  border-radius: 4px;
+  background: linear-gradient(135deg,rgb(var(--mana-start) / .085),rgb(var(--mana-end) / .045));
+}
+.generator-section .mana-choice-card::before {
+  background: linear-gradient(135deg,rgb(var(--mana-start) / .27),rgb(var(--mana-end) / .14));
+}
+.generator-section .mana-choice-card[aria-pressed="true"] {
+  border-color: rgb(var(--mana-start) / .7);
+  box-shadow: inset 0 0 0 1px rgb(var(--mana-start) / .22),0 0 13px rgb(var(--mana-end) / .17);
+}
+.generator-section .mana-choice-card .combo-symbols { gap: 3px; }
+.generator-section .mana-choice-card[aria-pressed="true"] .mana-icon { filter: drop-shadow(0 0 3px rgb(var(--mana-start) / .46)); }
+.generator-section .combo-tabs { gap: 5px; margin-bottom: 9px; padding: 4px; border: 1px solid var(--guild-edge); border-radius: 5px; background: var(--guild-panel); }
+.generator-section .combo-tabs .combo-tab {
+  min-height: 44px;
+  padding: 4px;
+  border-radius: 3px;
+  border-color: transparent;
+  background: transparent;
+}
+.generator-section .combo-tabs .combo-tab[aria-pressed="true"] { border-color: var(--guild-edge-strong); }
+.generator-section .color-combinations .combo-grid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,108px),1fr));
+  gap: 8px;
+}
+.generator-section .combo-pill { min-height: 78px; padding: 8px 6px; gap: 5px; }
+.generator-section .combo-pill strong { color: #f2e4cd; }
+.generator-section .combo-pill small { color: #d9ccd2; font-size: 13px; line-height: 1.3; }
+
+.generator-section .commander-result-toolbar {
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--guild-edge);
+}
+.generator-section .result-kicker { position: relative; color: var(--guild-gold); }
+.generator-section .result-kicker .status-dot { background: var(--guild-gold); box-shadow: 0 0 9px #efc68071; }
+.invocation-sparks {
+  position: absolute;
+  inset: 2px -16px auto auto;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 1px;
+  color: #f3cf87;
+  pointer-events: none;
+}
+.invocation-sparks svg:nth-child(2) { margin-top: 11px; }
+.invocation-sparks svg:nth-child(3) { margin-top: -1px; }
+.generator-section .favorite-toggle > span { display: inline-grid; place-items: center; }
+.generator-section .favorite-toggle[aria-pressed="true"] {
+  color: var(--guild-gold);
+  border-color: var(--guild-edge-strong);
+  background: #c69b6026;
+  box-shadow: 0 0 13px #e5ac5526;
+}
+
+.generator-section .commander-card-heading h3 {
+  color: #f1d9a9;
+  text-shadow: 0 2px 8px #0b0813;
+}
+.generator-section .v5-pair .v5-card {
+  border-color: var(--guild-edge);
+  background: linear-gradient(150deg,rgb(var(--mana-start) / .065),var(--guild-panel) 36%);
+}
+.generator-section .card-zoom-trigger {
+  box-shadow: 0 0 0 1px var(--guild-edge), 0 7px 20px #0c09147d;
+}
+.generator-section .card-zoom-icon { border-color: var(--guild-edge-strong); color: var(--guild-gold); }
+.generator-section .commander-result .commander-details > div {
+  min-width: 0;
+  padding: 8px;
+  border-top: 1px solid var(--guild-edge);
+  background: linear-gradient(148deg,#ffffff06,#110e1780);
+}
+.generator-section .commander-result .commander-key-details .identity-detail {
+  border-color: rgb(var(--mana-start) / .45);
+  background: linear-gradient(145deg,rgb(var(--mana-start) / .12),rgb(var(--mana-end) / .055));
+}
+.generator-section .commander-result .commander-details dt { color: #eacb96; }
+.generator-section .commander-result .commander-details dd { color: #f4ece5; }
+.generator-section .commander-additional { border-color: var(--guild-edge); }
+.generator-section .commander-additional h4,
+.generator-section .commander-oracle h4,
+.generator-section .bracket-recommendation h3 { display: flex; align-items: center; gap: 7px; }
+.generator-section .commander-additional h4 svg,
+.generator-section .commander-oracle h4 svg,
+.generator-section .bracket-recommendation h3 svg { flex: none; color: var(--guild-gold); }
+.generator-section .commander-oracle {
+  border-color: var(--guild-edge);
+  border-inline-start: 2px solid var(--guild-edge-strong);
+  background: linear-gradient(145deg,#31253b83,var(--guild-panel) 64%);
+}
+.generator-section .commander-oracle h4 { padding-bottom: 6px; border-bottom: 1px solid var(--guild-edge); }
+.generator-section .commander-oracle p { color: #f2e9e2; }
+.generator-section .commander-result .pair-overview {
+  border-color: var(--guild-edge);
+  background: linear-gradient(140deg,#392b4354,var(--guild-panel) 72%);
+}
+.generator-section .commander-result .bracket-recommendation {
+  border-color: var(--guild-edge);
+  border-block-start-color: var(--guild-edge-strong);
+  background: linear-gradient(145deg,#3c2c4a65,#1b1523 50%);
+}
+.generator-section .bracket-recommendation-grid > div { padding-top: 9px; border-top: 1px solid var(--guild-edge); }
+.strategy-list { margin-top: 8px; text-align: left; }
+.strategy-list > strong { display: block; margin: 0 0 4px; font-size: 14px; color: #ebd6b5; }
+.strategy-list > p { margin: 0; color: #ded3db; font-size: 14px; text-align: left; }
+.generator-section .strategy-list .strategy-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding: 0;
+  margin: 0;
+}
+.strategy-tags li {
+  padding: 2px 7px;
+  border: 1px solid var(--guild-edge);
+  border-radius: 3px;
+  background: #856a9430;
+  color: #efe1f2;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .generator-section .guild-choice:not(:disabled):hover,
+  .generator-section .configuration-actions .button:not(:disabled):hover,
+  .generator-section .result-actions button:not(:disabled):hover,
+  .generator-section .segmented-control:not(:disabled) .segment-option:hover .segment-label {
+    transform: translateY(var(--choice-lift));
+    border-color: var(--guild-edge-strong);
+  }
+  .generator-section .guild-choice:not(:disabled):hover::before,
+  .generator-section .segmented-control:not(:disabled) .segment-option:hover .segment-label::before { opacity: .55; }
+  .generator-section .guild-choice[aria-pressed="true"]:not(:disabled):hover::before,
+  .generator-section .segmented-control:not(:disabled) .segment-option:hover input:checked + .segment-label::before { opacity: 1; }
+  .generator-section .guild-choice:not(:disabled):active,
+  .generator-section .configuration-actions .button:not(:disabled):active,
+  .generator-section .result-actions button:not(:disabled):active,
+  .generator-section .segmented-control:not(:disabled) .segment-option:active .segment-label { transform: translateY(var(--choice-press)); }
+}
+@media (max-width: 600px) {
+  .generator-section .combo-pill { min-height: 74px; }
+  .generator-section .bracket-option { padding-inline: 6px; column-gap: 6px; }
+  .segment-options { gap: 3px; }
+  .segment-label { padding-inline: 3px; }
+  .generator-section .invocation-sparks { inset-inline-end: -9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .generator-section { --choice-duration: 0ms; --choice-lift: 0px; --choice-press: 0px; }
+  .generator-section .invocation-sparks { display: none; }
+  .generator-section .guild-choice,
+  .generator-section .guild-choice::before,
+  .generator-section .segment-label,
+  .generator-section .segment-label::before,
+  .generator-section .bracket-selection { transition: none !important; }
+  .generator-section .spin { animation: none !important; }
+}

@@ -1,0 +1,168 @@
+/* V6.4 — ficha de comandantes y texto localizado. */
+.generator-section .generator-panel .result-area:not(.result-area-idle) { align-self: start; }
+.generator-section .result-area:not(.result-area-idle) .v5-result-inner {
+  container: commander-pane / inline-size;
+}
+.generator-section .commander-result {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+.generator-section .commander-card-heading {
+  min-width: 0;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--guild-edge);
+}
+.generator-section .v5-pair .commander-card-heading h3 { text-align: left; }
+.generator-section .dossier-heading-meta p { margin: 3px 0; font-size: 14px; line-height: 1.45; }
+.generator-section .dossier-heading-meta .result-bracket { color: var(--guild-gold); }
+.generator-section .dossier-language { margin-inline-start: auto; }
+.card-language-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+  max-width: 100%;
+  color: #ded2df;
+  font-size: 14px;
+}
+.card-language-choice span { overflow-wrap: anywhere; }
+.card-language-choice select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  color: #f5e9d7;
+  background: #1d1726;
+  border: 1px solid var(--guild-edge);
+  color-scheme: dark;
+  font: inherit;
+}
+.generator-section .commander-single-result .v5-card { grid-template-columns: minmax(0,1fr); }
+.generator-section .commander-card-body,
+.generator-section .commander-card-media { min-width: 0; }
+.generator-section .commander-result .card-zoom-trigger { width: min(100%, 320px); margin-inline: auto; }
+.generator-section .commander-single-result .commander-card-media { align-self: start; }
+.generator-section .commander-result .card-zoom-trigger .commander-image {
+  aspect-ratio: auto 488 / 680;
+  object-fit: contain;
+  background: #191421;
+}
+.dossier-stats {
+  container: dossier / inline-size;
+  padding: clamp(9px,1.3vw,15px);
+  background: linear-gradient(145deg,rgb(var(--mana-start) / .1),var(--guild-panel) 58%);
+  border: 1px solid var(--guild-edge);
+}
+.dossier-stats h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--guild-gold);
+}
+.dossier-stats h4 svg { flex: none; }
+.dossier-stats dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,125px),1fr));
+  gap: 7px;
+  margin: 0;
+}
+.dossier-stats dl > div {
+  min-width: 0;
+  padding: 7px;
+  background: #100d176e;
+  border-top: 1px solid var(--guild-edge);
+}
+.dossier-stats .dossier-identity { grid-column: 1 / -1; }
+.dossier-stats dt { font-size: 13px; font-weight: 700; color: #eace9c; }
+.dossier-stats dd { margin: 4px 0 0; color: #f3eae4; font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+.dossier-identity dd { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.dossier-stats .combo-symbols { flex-wrap: wrap; justify-content: flex-start; }
+.dossier-stats .mana-icon { width: 24px; height: 24px; flex-basis: 24px; }
+.dossier-stats .mana-cost { min-height: 24px; }
+.dossier-rarity {
+  --rarity-color: 215 207 202;
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 6px;
+  border: 1px solid rgb(var(--rarity-color) / .45);
+  background: rgb(var(--rarity-color) / .09);
+  color: rgb(var(--rarity-color));
+}
+.dossier-rarity[data-rarity="uncommon"] { --rarity-color: 188 221 226; }
+.dossier-rarity[data-rarity="rare"] { --rarity-color: 238 207 137; }
+.dossier-rarity[data-rarity="mythic"] { --rarity-color: 244 171 131; }
+.dossier-rarity[data-rarity="special"],.dossier-rarity[data-rarity="bonus"] { --rarity-color: 216 187 229; }
+
+.rules-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 4px 12px; }
+.rules-heading h4 { margin-bottom: 8px; }
+.rules-heading .card-language-choice { margin-bottom: 8px; }
+.translation-badge {
+  display: inline-block;
+  padding: 3px 7px;
+  border: 1px solid var(--guild-edge-strong);
+  color: var(--guild-gold);
+  font-weight: 700;
+  font-size: 13px;
+}
+.rules-translation .translation-note,.rules-translation .translation-edition,.rules-translation .translation-fallback p {
+  margin: 6px 0;
+  color: #dfd0db;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.translation-edition a { display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.rules-translation .oracle-panel { margin: 6px 0 0; }
+.rules-translation .oracle-panel p { max-inline-size: 76ch; }
+.rules-translation h5 { color: var(--guild-gold); margin: 0 0 5px; font-size: 13px; }
+.rules-translation .translation-status { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--guild-gold); font-size: 14px; }
+.translation-status svg { flex: none; }
+.oracle-original summary {
+  color: var(--guild-gold);
+  cursor: pointer;
+  padding: 10px 0;
+  min-height: 44px;
+  font-size: 14px;
+}
+details.oracle-original { margin-top: 7px; border-top: 1px solid var(--guild-edge); }
+.translation-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.translation-actions .button { min-height: 44px; max-width: 100%; padding: 8px 10px; font-size: 14px; }
+.translation-copy { display: grid; gap: 5px; color: var(--guild-gold); font-size: 14px; }
+.translation-copy textarea { width: 100%; min-width: 0; background: #1b1422; color: #f3eae4; font: inherit; }
+
+@container dossier (min-width: 395px) {
+  .dossier-stats dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .dossier-stats .dossier-identity { grid-column: span 2; }
+}
+@container commander-pane (min-width: 470px) {
+  .generator-section .commander-single-result .v5-card {
+    grid-template-columns: minmax(0,clamp(190px,35%,315px)) minmax(0,1fr);
+    align-items: start;
+  }
+  .generator-section .commander-single-result .commander-card-heading,
+  .generator-section .commander-single-result .rules-translation { grid-column: 1 / -1; }
+  .generator-section .commander-single-result .card-zoom-trigger { width: 100%; }
+}
+@container commander-pane (max-width: 469px) {
+  .generator-section .commander-card-heading { text-align: left; }
+  .generator-section .commander-single-result .card-zoom-trigger { width: min(100%,265px); }
+}
+@container commander-pane (min-width: 1160px) {
+  .generator-section .v5-pair { grid-template-rows: auto auto 1fr; }
+  .generator-section .v5-pair .v5-card {
+    grid-row: span 3;
+    column-gap: 12px;
+    grid-template-columns: minmax(0,clamp(170px,38%,270px)) minmax(0,1fr);
+  }
+  .generator-section .v5-pair .commander-card-heading,
+  .generator-section .v5-pair .rules-translation { grid-column: 1 / -1; }
+  .generator-section .v5-pair .card-zoom-trigger { width: 100%; }
+}
+@media (max-width: 600px) {
+  .card-language-choice select { font-size: 16px; }
+  .rules-heading .card-language-choice { flex-basis: 100%; }
+}

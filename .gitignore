@@ -1,0 +1,33 @@
+# Dependencias, cachés y compilaciones locales
+node_modules/
+/dist/
+/coverage/
+.vite/
+.npm/
+.wrangler/
+
+# Credenciales y configuración local
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+/.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Archivos temporales y configuración privada del editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+*.log
+/download
+
+# Originales y vistas previas fuera de la distribución
+/Imagenes/
+/artwork-preview/
+/media-source/

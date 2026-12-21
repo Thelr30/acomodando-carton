@@ -1,0 +1,56 @@
+.guild-community-block {
+  width: 100%;
+  margin-top: clamp(20px, 4vw, 42px);
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #bc896b8a;
+  background: radial-gradient(ellipse at 76% 0%, #6d3b443d, transparent 69%), #221824;
+}
+.guild-community-block > h2 { margin: 0 0 13px; font-size: clamp(25px, 4vw, 44px); }
+.guild-community-empty { margin: 0; color: #ebdcd7; font-size: 16px; }
+.guild-weekly-card {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 19px);
+  max-width: 740px;
+  margin-inline: auto;
+  text-align: left;
+}
+.guild-weekly-card > img { width: clamp(104px, 16vw, 180px); height: auto; border-radius: 6px; }
+.guild-weekly-copy { flex: 1 1 240px; min-width: 0; color: #f4e8e4; }
+.guild-weekly-copy > h3, .guild-deck h3 { color: var(--alloy-gold); font: italic 700 clamp(19px, 2.7vw, 29px)/1.14 var(--font-cinematic); margin: 0 0 5px; overflow-wrap: anywhere; }
+.guild-weekly-copy p, .guild-weekly-copy li { color: #f4e8e4; line-height: 1.45; }
+.guild-weekly-copy > p { margin: 8px 0; }
+.guild-weekly-copy .guild-weekly-by { color: #ecbc8b; margin-block: 0 5px; }
+.guild-weekly-copy .text-link { min-height: 44px; margin: 0; }
+.guild-weekly-copy button { min-height: 44px; }
+
+.guild-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(9px,2vw,18px);
+}
+.guild-deck {
+  display: grid;
+  grid-template-columns: clamp(75px, 11vw, 114px) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(8px,1.7vw,15px);
+  min-width: 0;
+  text-align: left;
+  padding: clamp(8px,2vw,15px);
+  border: 1px solid #a581bd80;
+  background: linear-gradient(130deg,#432e58,#241a2b 62%);
+}
+.guild-deck-haware { border-color: #b877579e; background: linear-gradient(130deg,#593626,#2a1d27 62%); }
+.guild-deck > img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.guild-deck-copy { display: grid; justify-items: start; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.guild-deck-copy h3, .guild-deck-copy p { margin: 0; }
+.guild-deck-copy p { color: #fff0e2; font-weight: 600; }
+.guild-deck-copy small { color: #e9d8de; margin-top: 4px; }
+.guild-deck-copy .button { margin-top: 4px; min-height: 44px; }
+.tavern-card-identity { display: flex; align-items: center; gap: 5px; color: #f3e3e2; font-size: 14px; }
+.tavern-card-identity img { height: 20px; width: 20px; }
+.guild-voice-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.guild-voice-actions .button { min-height: 44px; }
+@media (max-width: 640px) { .guild-deck-grid { grid-template-columns: minmax(0,1fr); } }
