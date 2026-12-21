@@ -1,0 +1,26 @@
+.ad-banner {
+  width: min(970px, calc(100% - 2rem));
+  min-block-size: clamp(124px, 18vw, 180px);
+  margin: clamp(40px, 6vw, 72px) auto;
+}
+
+.ad-banner-label {
+  margin: 0 0 8px;
+  color: #f3d4a7;
+  font-size: .875rem;
+}
+
+.ad-banner-preview {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 16px;
+  border: 1px dashed #a68264;
+  background: #1b1520;
+  color: #e8d4c5;
+  text-align: center;
+}
+
+.ad-banner-preview p { margin: 0; }
+.ad-banner[data-ad-availability="unavailable"] .adsbygoogle { display: none !important; }

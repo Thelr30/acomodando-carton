@@ -1,5 +1,15 @@
 # Historial de cambios
 
+## 10.2.0 — Preparación de publicidad manual
+
+- Se corrigió la ruta de `ads.txt` y se conservó la verificación existente de AdSense.
+- Se prepararon dos ubicaciones manuales y una tercera opcional. Los identificadores están pendientes y la publicidad parte desactivada.
+- Los marcadores de desarrollo permiten revisar la distribución sin acceder a la red publicitaria. La carga real queda condicionada al origen oficial, el interruptor global, un bloque válido y la decisión comunicada por la CMP.
+- Se añadió una carga asíncrona compartida y una única solicitud por ubicación y documento. Se mantienen las directivas de seguridad y se documentó el procedimiento de activación.
+- Pasaron las 54 pruebas y la compilación. En Chrome se comprobó el ads.txt servido como texto, la regresión de las herramientas y las ubicaciones locales entre 320 y 1920 px. La vista previa de producción no mostró marcadores ni efectuó solicitudes publicitarias.
+- Lighthouse local con anuncios desactivados registró rendimiento de 89 en móvil y 100 en escritorio, accesibilidad de 100 en ambos, LCP de 3,20 s y 0,81 s y CLS de 0,076 y 0,001 respectivamente. Son mediciones de laboratorio. El LCP móvil aún supera la referencia de 2,5 s. Quedan pendientes las comprobaciones con los identificadores reales, el consentimiento certificado y la aprobación.
+
+
 ## 10.1.0 — Preparación para Google AdSense
 
 - Se agregó la metaetiqueta de verificación de AdSense a la portada. Se conservó el archivo de Search Console.

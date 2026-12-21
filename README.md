@@ -2,7 +2,7 @@
 
 Acomodando Cartón reúne herramientas para jugar Commander en *Magic: The Gathering* y el contenido de la comunidad de Posty y Haware. El sitio ayuda a descubrir comandantes, organizar ideas para nuevos mazos y encontrar partidas, desafíos y creaciones del canal.
 
-**Versión 10.1.0** · [Sitio oficial](https://acomodando-carton.pages.dev/) · [Registro de cambios](CHANGELOG.md)
+**Versión 10.2.0** · [Sitio oficial](https://acomodando-carton.pages.dev/) · [Registro de cambios](CHANGELOG.md)
 
 ## Qué puedes hacer
 
@@ -75,6 +75,24 @@ Una vez autorizado el despliegue, conecta el repositorio de GitHub correspondien
 - La [política de privacidad](https://acomodando-carton.pages.dev/privacidad) se publica en `/privacidad` y está enlazada desde el pie. Explica los datos locales, los servicios externos, el formulario por correo y el uso previsto de tecnologías publicitarias.
 - Antes de solicitar la revisión, comprueba en el dominio público que Google pueda leer el `head`, el sitemap, `robots.txt` y la política. Comprueba también el reconocimiento del sitio en el panel de AdSense. La metaetiqueta identifica la cuenta de editor y la aprobación depende de la revisión de Google. [Gestión de sitios en AdSense](https://support.google.com/adsense/answer/12131223?hl=es)
 - Antes de activar anuncios, aplica los controles de consentimiento que correspondan. Para publicidad personalizada en el EEE, el Reino Unido y Suiza, configura una CMP certificada por Google e integrada con el TCF. Revisa los requisitos de cookies incluso si eliges anuncios no personalizados. Esta versión no incorpora una CMP. [Requisitos de consentimiento](https://support.google.com/adsense/answer/13554116?hl=es)
+
+### Publicidad manual en la V10.2
+
+| Ubicación | Clave de configuración | Estado inicial |
+| --- | --- | --- |
+| Después de la portada, antes del generador | `beforeGenerator` | Preparada, sin identificador |
+| Después del generador, antes de Mi Grimorio | `afterGenerator` | Preparada, sin identificador |
+| Después de Contenido | `afterVideos` | Opcional y desactivada |
+
+Durante el desarrollo con `npm run dev`, abre la portada con `?vista-publicidad=1` para ver las dos ubicaciones iniciales, o con `?vista-publicidad=todas` para incluir la tercera. Son marcadores gráficos. La compilación de producción descarta ese parámetro y los entornos de preview no solicitan anuncios.
+
+#### Activación después de la aprobación
+
+1. Confirma en AdSense que el sitio oficial está listo y que el archivo [ads.txt](public/ads.txt) publicado en `/ads.txt` está reconocido. Mantén apagados los anuncios automáticos en la cuenta. [Guía de ads.txt](https://support.google.com/adsense/answer/12171612?hl=es) · [Configuración de anuncios](https://support.google.com/adsense/answer/7037624?hl=es)
+2. Crea bloques manuales de display adaptables en AdSense. Copia el valor real de `data-ad-slot` de cada bloque en `slotId` de la ubicación correspondiente en [ad-config.mjs](src/ad-config.mjs). Deja una ubicación con `enabled: false` para excluirla. La configuración inicial utiliza formato horizontal adaptable.
+3. Conecta la CMP certificada elegida mediante `connectAdConsent(source)` en [ad-consent.mjs](src/ad-consent.mjs). El adaptador debe exponer `getSnapshot()` y `subscribe(listener)`, que devuelve la función de baja. Traduce a `allowed` únicamente una autorización real para solicitar publicidad según la CMP y los requisitos regionales. Usa `pending` mientras falten señales o `denied` cuando la CMP impida la solicitud. Emite los cambios, incluida la retirada. La CMP debe proporcionar a Google las señales aplicables. El adaptador solo decide si la aplicación puede iniciar la solicitud, y no reemplaza la CMP. [Requisitos de consentimiento de Google](https://support.google.com/adsense/answer/13554116?hl=es)
+4. Actualiza la política de privacidad de acuerdo con la configuración efectiva, resuelve los permisos de contenido y valida el comportamiento de la CMP y las directivas de seguridad. La CSP actual permanece en modo de observación. Antes de usar una política de bloqueo con anuncios, revisa las directivas necesarias para la CMP y AdSense y prueba su compatibilidad.
+5. Cambia `adConfig.enabled` a `true` cuando estos puntos estén resueltos y vuelve a compilar. El componente exige una compilación de producción en el origen oficial, un identificador válido y consentimiento habilitante. Carga un solo script asíncrono y solicita cada ubicación una vez por documento cuando entra en pantalla. El formulario de cotización no aporta datos a esa solicitud. [Políticas de emplazamiento publicitario](https://support.google.com/adsense/answer/1346295?hl=es)
 
 ## Manuales
 

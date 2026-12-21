@@ -3,6 +3,7 @@ import { BookOpen, Dices, Users } from 'lucide-react';
 import CommanderGenerator from './CommanderGenerator.jsx';
 import FavoriteCollection from './FavoriteCollection.jsx';
 import GuildChallenges from './GuildChallenges.jsx';
+import AdBanner from './AdBanner.jsx';
 import { favoriteEntry, favoriteId, favoriteKey, favoriteKind, readFavorites } from './commander-favorites.mjs';
 import { getSymbolCatalog } from './mana.mjs';
 import { useLocalCollection } from './useLocalCollection.jsx';
@@ -39,6 +40,7 @@ export default function SiteTools({ onReady }) {
   }, [onReady]);
 
   return <>
+      <AdBanner location="beforeGenerator"/>
       <section className="intro-strip">
         <div className="strip-item"><Dices/><div><b>JUEGA DIFERENTE</b><small>Encuentra tu próximo comandante</small></div></div>
         <div className="strip-item"><BookOpen/><div><b>APRENDE Y DESCUBRE</b><small>Ideas, cartas y curiosidades</small></div></div>
@@ -48,9 +50,11 @@ export default function SiteTools({ onReady }) {
       <CommanderGenerator symbols={symbols} favoriteIds={favoriteIds} toggleFavorite={toggleFavorite} favoriteError={favorites.error}
         backdrop={sanctuaryBackdrop} onConsultForge={consultForge}/>
 
+      <AdBanner location="afterGenerator"/>
       <FavoriteCollection collection={favorites} symbols={symbols} toggleFavorite={toggleFavorite} onConsultForge={consultForge}/>
 
       <ChannelContent/>
+      <AdBanner location="afterVideos"/>
 
       <section id="proxies" className="proxy-forge" aria-labelledby="forge-heading">
         <Suspense fallback={null}><ProxyForge request={forgeRequest}/></Suspense>
