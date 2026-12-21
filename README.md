@@ -2,7 +2,7 @@
 
 Acomodando Cartón reúne herramientas para jugar Commander en *Magic: The Gathering* y el contenido de la comunidad de Posty y Haware. El sitio ayuda a descubrir comandantes, organizar ideas para nuevos mazos y encontrar partidas, desafíos y creaciones del canal.
 
-**Versión 10.0.0** · [Registro de cambios](CHANGELOG.md)
+**Versión 10.1.0** · [Sitio oficial](https://acomodando-carton.pages.dev/) · [Registro de cambios](CHANGELOG.md)
 
 ## Qué puedes hacer
 
@@ -65,9 +65,16 @@ Una vez autorizado el despliegue, conecta el repositorio de GitHub correspondien
 | Directorio de salida | `dist` |
 | Límite de recursos de Pages | 25 MiB por archivo |
 
-- Define `SITE_URL` cuando el dominio definitivo esté confirmado. Debe ser el origen HTTPS, sin una subruta. La compilación lo utiliza para la URL canónica, el sitemap y los metadatos absolutos de la tarjeta social.
+- La compilación usa el dominio oficial definido en [`src/site-metadata.mjs`](src/site-metadata.mjs) para las URL canónicas, el sitemap y los metadatos de redes sociales. `robots.txt` enlaza ese sitemap. La configuración de compilación ya no depende de la antigua variable `SITE_URL`.
 - Configura `YOUTUBE_API_KEY` como secreto de servidor únicamente si se habilita la consulta dinámica a YouTube. Los valores opcionales `YOUTUBE_CHANNEL_ID` y `YOUTUBE_EPISODES_PLAYLIST_ID` permiten ajustar el catálogo. Con el catálogo editorial se puede operar sin clave. [Secretos de Pages Functions](https://developers.cloudflare.com/pages/functions/bindings/#secrets)
 - Comprueba en una vista previa autorizada los encabezados, la caché, las rutas y `/api/videos`. La CSP está configurada en modo de observación. El límite de tamaño se aplica a cada archivo publicado. [Encabezados de Pages](https://developers.cloudflare.com/pages/configuration/headers/) · [Límites de Pages](https://developers.cloudflare.com/pages/platform/limits/#file-size)
+
+### Preparación para Google AdSense
+
+- El sitio oficial es [acomodando-carton.pages.dev](https://acomodando-carton.pages.dev/). La portada incluye la metaetiqueta de verificación del editor `ca-pub-1580223315169046`. No se cargan scripts publicitarios ni se muestran anuncios. El archivo HTML de Search Console se mantiene en `public/`. [Métodos de verificación de AdSense](https://support.google.com/adsense/answer/7584263?hl=es)
+- La [política de privacidad](https://acomodando-carton.pages.dev/privacidad) se publica en `/privacidad` y está enlazada desde el pie. Explica los datos locales, los servicios externos, el formulario por correo y el uso previsto de tecnologías publicitarias.
+- Antes de solicitar la revisión, comprueba en el dominio público que Google pueda leer el `head`, el sitemap, `robots.txt` y la política. Comprueba también el reconocimiento del sitio en el panel de AdSense. La metaetiqueta identifica la cuenta de editor y la aprobación depende de la revisión de Google. [Gestión de sitios en AdSense](https://support.google.com/adsense/answer/12131223?hl=es)
+- Antes de activar anuncios, aplica los controles de consentimiento que correspondan. Para publicidad personalizada en el EEE, el Reino Unido y Suiza, configura una CMP certificada por Google e integrada con el TCF. Revisa los requisitos de cookies incluso si eliges anuncios no personalizados. Esta versión no incorpora una CMP. [Requisitos de consentimiento](https://support.google.com/adsense/answer/13554116?hl=es)
 
 ## Manuales
 
@@ -81,6 +88,18 @@ Acomodando Cartón es un proyecto independiente de aficionados. Los datos y las 
 Antes de publicar, verifica los derechos de uso de las cartas y marcas que aparecen en la galería, así como el arte y audio de terceros del anuncio. Confirma también el registro de autorización de los demás recursos gráficos donde corresponda. La postura de Wizards sobre cartas de prueba personales y no comerciales no acredita por sí sola el uso promocional de reproducciones. [Política de contenido de fans](https://company.wizards.com/en/legal/fancontentpolicy) · [Postura de Wizards sobre cartas de prueba](https://magic.wizards.com/es/news/announcements/proxies-policy-and-communication-2016-01-14)
 
 Si se activa la integración dinámica con YouTube, revisa la atribución y la política de privacidad aplicables. [Políticas de YouTube Data API](https://developers.google.com/youtube/terms/developer-policies)
+
+### Revisión de contenido previa a AdSense
+
+| Recurso | Qué debe confirmarse |
+| --- | --- |
+| Galería, anuncio y cotización de La Forja | Autorización para mostrar y promocionar las reproducciones, sus ilustraciones, marcos, marcas y símbolos. El aviso de uso casual no sustituye esos permisos. Revisar las muestras junto con el formulario, ya que las políticas de Google restringen la promoción de productos falsificados y las infracciones de derechos de autor. |
+| Ilustración de la taberna y tarjeta social | Titularidad y alcance del permiso para un sitio con publicidad y para la difusión de la tarjeta social derivada. |
+| Ilustración del santuario y retratos | El crédito y la aprobación de Posty para el santuario constan en la configuración. Confirmar el alcance para monetización y los permisos de las fotografías de los integrantes. |
+| Logotipos, iconos de Magic e imágenes de cartas | Distinguir los logotipos propios de Acomodando y Desacomodando Cartón de las marcas y símbolos de terceros que puedan incorporar. Confirmar el alcance de uso del arte y los símbolos suministrados por Scryfall. Indicar su procedencia no acredita una licencia comercial. |
+| Anuncio y contenido audiovisual | Confirmar derechos de audio y arte de terceros en el anuncio y comprobar la atribución de YouTube si se activa su API dinámica. |
+
+[Políticas para editores de Google](https://support.google.com/publisherpolicies/answer/10502938?hl=es) · [Política de contenido de fans de Wizards](https://company.wizards.com/en/legal/fancontentpolicy) · [Postura de Wizards sobre cartas de prueba](https://magic.wizards.com/es/news/announcements/proxies-policy-and-communication-2016-01-14)
 
 ## Canales oficiales
 

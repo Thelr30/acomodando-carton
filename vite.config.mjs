@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { sanctuaryArtwork } from './src/site-content.mjs';
-import { siteMetadata, siteOrigin } from './src/site-metadata.mjs';
+import { officialSiteOrigin, privacyPath, siteMetadata } from './src/site-metadata.mjs';
 
 const sanctuaryFile = 'santuario-invocacion-v2.webp';
 
@@ -17,18 +17,26 @@ export default defineConfig(({ command }) => {
       throw new Error('El santuario requiere permiso y crédito en site-content.mjs. Usa src/artwork para el archivo autorizado.');
     }
   }
-  const origin = siteOrigin(process.env.SITE_URL);
+  const paths = ['/', privacyPath];
   return {
+    build: {
+      rollupOptions: {
+        input: ['index.html', 'privacidad.html'].map(page => fileURLToPath(new URL(page, import.meta.url))),
+      },
+    },
     plugins: [{
       name: 'site-metadata',
-      transformIndexHtml: () => siteMetadata(origin),
+      transformIndexHtml(_html, { path }) {
+        return siteMetadata(path === privacyPath || path === privacyPath + '.html' ? privacyPath : '/');
+      },
       generateBundle() {
-        if (!origin) return;
-        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ' + origin + '/sitemap.xml\n' });
-        this.emitFile({ type: 'asset', fileName: 'sitemap.xml',
-          source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
-            + origin + '/</loc></url></urlset>\n' });
-      }
-    }]
+        const urls = paths.map(path => '  <url><loc>' + officialSiteOrigin + path + '</loc></url>').join('\n');
+        this.emitFile({
+          type: 'asset',
+          fileName: 'sitemap.xml',
+          source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '\n</urlset>\n',
+        });
+      },
+    }],
   };
 });

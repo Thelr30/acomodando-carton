@@ -52,6 +52,7 @@ export function SiteFooter() {
         <h2>Redes del canal</h2>
         {availableNetworks.length ? <SocialLinks/> : <p>Enlaces oficiales pendientes.</p>}
         <a className="text-link footer-contact" href={"mailto:" + forgeEmail}>Contacto por correo</a>
+        <a className="text-link footer-contact" href="/privacidad">Política de privacidad</a>
       </div>
       <details className="footer-disclosure">
         <summary>Privacidad y créditos</summary>

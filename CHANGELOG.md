@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 10.1.0 — Preparación para Google AdSense
+
+- Se agregó la metaetiqueta de verificación de AdSense a la portada. Se conservó el archivo de Search Console.
+- El dominio oficial de Cloudflare Pages se refleja en canonical, Open Graph, metadatos SEO, JSON-LD, sitemap y robots.
+- Se publicó en la compilación una política de privacidad estática enlazada desde el pie y se documentaron los permisos pendientes para una eventual revisión de AdSense.
+- La publicidad y la gestión de consentimiento quedan pendientes de configuración y validación.
+- Pasaron las 48 pruebas y la compilación. En Vite Preview se comprobaron los metadatos, el archivo intacto de Search Console y el acceso por teclado a privacidad. No se observaron solicitudes publicitarias durante la comprobación en Chrome.
+
+
 ## 10.0.0 — Preparación del lanzamiento oficial
 
 - Se actualizó la versión del proyecto y del archivo de bloqueo a `10.0.0`.

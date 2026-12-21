@@ -1,0 +1,39 @@
+@import './site-fonts.css';
+
+.privacy-page {
+  margin: 0;
+  padding: clamp(20px, 5vw, 52px) 0;
+  color: #f5e7db;
+  background: #110d15;
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.privacy-frame {
+  width: min(48rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.privacy-page h1,
+.privacy-page h2 {
+  color: #ffdbad;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page h1 { margin: 1rem 0 .8rem; font-size: clamp(2rem, 5vw, 3rem); }
+.privacy-page h2 { margin: 0 0 .5rem; font-size: clamp(1.18rem, 3.5vw, 1.55rem); }
+
+.privacy-page section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #75553f;
+}
+
+.privacy-page p { margin: 0 0 .75rem; }
+.privacy-page a { color: #ffdbad; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.privacy-page :focus-visible { outline: 2px solid #ffdbad; outline-offset: 3px; }
